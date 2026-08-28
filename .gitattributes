@@ -1,0 +1,21 @@
+# This repo is authored on Windows and half of it RUNS ON LINUX — raspberry_pi/
+# is deployed to the Pi by deploy.ps1. Git's autocrlf would hand those files to
+# the Pi with CRLF endings, and a shell script with CRLF fails there as
+# "bad interpreter: /bin/sh^M", which reads like a missing shell rather than a
+# line-ending problem. Pin the endings instead of debugging that later.
+
+# Everything text: LF in the repo.
+* text=auto eol=lf
+
+# Runs on Linux — must be LF.
+*.sh   text eol=lf
+*.py   text eol=lf
+
+# Runs on Windows — cmd.exe needs CRLF in .bat files.
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary.
+*.png  binary
+*.uf2  binary
+*.bak  binary
